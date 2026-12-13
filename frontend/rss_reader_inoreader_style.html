@@ -1,0 +1,197 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:var(--font-sans)}
+.app{display:flex;height:640px;background:#0f0f0f;border-radius:var(--border-radius-lg);overflow:hidden;border:0.5px solid #222}
+.nav{width:60px;background:#1a1a2e;display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:4px;border-right:0.5px solid #252540}
+.nav-item{width:44px;height:44px;border-radius:var(--border-radius-md);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;gap:3px;color:#666}
+.nav-item:hover{background:#252540;color:#aaa}
+.nav-item.active{background:#252550;color:#7a8aff}
+.nav-item span{font-size:9px;letter-spacing:.02em}
+.nav-bottom{margin-top:auto}
+.sidebar{width:260px;min-width:260px;background:#141414;border-right:0.5px solid #222;display:flex;flex-direction:column;overflow:hidden}
+.sidebar-header{padding:14px 16px 10px;display:flex;align-items:center;justify-content:space-between;border-bottom:0.5px solid #1e1e1e}
+.sidebar-header h2{font-size:15px;font-weight:500;color:#ddd}
+.sidebar-actions{display:flex;gap:6px}
+.sidebar-actions i{font-size:16px;color:#444;cursor:pointer}
+.sidebar-actions i:hover{color:#888}
+.feed-list{flex:1;overflow-y:auto;padding:8px 0}
+.feed-section{margin-bottom:4px}
+.feed-section-header{display:flex;align-items:center;gap:6px;padding:6px 14px;cursor:pointer}
+.feed-section-header i{font-size:13px;color:#555}
+.feed-section-title{font-size:12px;font-weight:500;color:#666;flex:1}
+.feed-section-count{font-size:11px;color:#444}
+.feed-item{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 28px;cursor:pointer;border-radius:0}
+.feed-item:hover{background:#1a1a1a}
+.feed-item.active{background:#1a1e2e}
+.feed-avatar{width:20px;height:20px;border-radius:4px;background:#252535;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;color:#7a8aff;flex-shrink:0}
+.feed-name{font-size:13px;color:#888;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed-item.active .feed-name{color:#ccc}
+.feed-count{font-size:11px;color:#555}
+.feed-item.active .feed-count{color:#7a8aff}
+.add-feed{padding:10px 14px;border-top:0.5px solid #1e1e1e}
+.add-feed-btn{width:100%;background:#1a1e2e;border:0.5px solid #2a2e4e;border-radius:var(--border-radius-md);padding:8px;color:#7a8aff;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.topbar{padding:12px 18px;border-bottom:0.5px solid #1e1e1e;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.topbar h1{font-size:18px;font-weight:500;color:#ddd;margin-right:4px}
+.topbar i{font-size:14px;color:#555}
+.filter-btn{background:#1a1a1a;border:0.5px solid #2a2a2a;border-radius:var(--border-radius-md);padding:5px 10px;color:#aaa;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:5px}
+.filter-btn i{font-size:13px}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:#1a1a1a;border:0.5px solid #222;border-radius:var(--border-radius-md);padding:6px 12px}
+.search i{font-size:14px;color:#444}
+.search input{background:none;border:none;outline:none;color:#bbb;font-size:13px;width:100%}
+.view-btns{display:flex;gap:4px}
+.view-btn{width:30px;height:30px;background:#1a1a1a;border:0.5px solid #222;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#555}
+.view-btn.active{border-color:#2a2e4e;color:#7a8aff}
+.view-btn i{font-size:15px}
+.posts{flex:1;overflow-y:auto;padding:16px 18px}
+.posts-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#161616;border:0.5px solid #1e1e1e;border-radius:var(--border-radius-lg);overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.card:hover{border-color:#2a2a2a}
+.card-img{height:140px;background:#1e1e1e;display:flex;align-items:center;justify-content:center;color:#2a2a2a;font-size:28px;overflow:hidden;flex-shrink:0}
+.card-img img{width:100%;height:100%;object-fit:cover}
+.card-body{padding:10px 12px;flex:1;display:flex;flex-direction:column;gap:6px}
+.card-title{font-size:13px;color:#ccc;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card-source{font-size:11px;color:#555;display:flex;align-items:center;gap:4px}
+.card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:6px;border-top:0.5px solid #1e1e1e}
+.card-time{font-size:11px;color:#444}
+.card-actions{display:flex;gap:8px}
+.card-actions i{font-size:14px;color:#444;cursor:pointer}
+.card-actions i:hover{color:#888}
+</style>
+
+<h2 class="sr-only">RSS reader mockup in Inoreader style with icon nav, feed sidebar, and card grid</h2>
+
+<div class="app">
+  <div class="nav">
+    <div class="nav-item"><i class="ti ti-layout-dashboard" style="font-size:18px" aria-hidden="true"></i><span>Home</span></div>
+    <div class="nav-item active"><i class="ti ti-rss" style="font-size:18px" aria-hidden="true"></i><span>Feeds</span></div>
+    <div class="nav-item"><i class="ti ti-bookmark" style="font-size:18px" aria-hidden="true"></i><span>Saved</span></div>
+    <div class="nav-item"><i class="ti ti-search" style="font-size:18px" aria-hidden="true"></i><span>Search</span></div>
+    <div class="nav-bottom">
+      <div class="nav-item"><i class="ti ti-settings" style="font-size:18px" aria-hidden="true"></i><span>Settings</span></div>
+    </div>
+  </div>
+
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <h2>Feeds</h2>
+      <div class="sidebar-actions">
+        <i class="ti ti-settings" aria-hidden="true"></i>
+        <i class="ti ti-folder-plus" aria-hidden="true"></i>
+        <i class="ti ti-plus" aria-hidden="true"></i>
+      </div>
+    </div>
+    <div class="feed-list">
+      <div class="feed-section">
+        <div class="feed-section-header">
+          <i class="ti ti-chevron-down" aria-hidden="true"></i>
+          <span class="feed-section-title">Tech</span>
+          <span class="feed-section-count">46</span>
+        </div>
+        <div class="feed-item active">
+          <div class="feed-avatar">A</div>
+          <span class="feed-name">arstechnica.com</span>
+          <span class="feed-count">21</span>
+        </div>
+        <div class="feed-item">
+          <div class="feed-avatar" style="color:#5aaa6a;background:#1a2e1e">L</div>
+          <span class="feed-name">lobste.rs</span>
+          <span class="feed-count">25</span>
+        </div>
+      </div>
+      <div class="feed-section">
+        <div class="feed-section-header">
+          <i class="ti ti-chevron-down" aria-hidden="true"></i>
+          <span class="feed-section-title">News</span>
+          <span class="feed-section-count">119</span>
+        </div>
+        <div class="feed-item">
+          <div class="feed-avatar" style="color:#aa6a3a;background:#2a1e10">Y</div>
+          <span class="feed-name">ynet.co.il</span>
+          <span class="feed-count">79</span>
+        </div>
+        <div class="feed-item">
+          <div class="feed-avatar" style="color:#888;background:#1e1e1e">S</div>
+          <span class="feed-name">slashdot.org</span>
+          <span class="feed-count">40</span>
+        </div>
+      </div>
+    </div>
+    <div class="add-feed">
+      <button class="add-feed-btn"><i class="ti ti-plus" style="font-size:13px" aria-hidden="true"></i> Add feed</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <h1>arstechnica.com</h1>
+      <i class="ti ti-chevron-down" aria-hidden="true"></i>
+      <div class="filter-btn"><i class="ti ti-filter" aria-hidden="true"></i> All</div>
+      <div class="search"><i class="ti ti-search" aria-hidden="true"></i><input placeholder="Search in articles..." /></div>
+      <div class="view-btns">
+        <div class="view-btn active"><i class="ti ti-layout-grid" aria-hidden="true"></i></div>
+        <div class="view-btn"><i class="ti ti-list" aria-hidden="true"></i></div>
+      </div>
+    </div>
+    <div class="posts">
+      <div class="posts-grid">
+        <div class="card">
+          <div class="card-img"><i class="ti ti-photo" aria-hidden="true"></i></div>
+          <div class="card-body">
+            <div class="card-title">SpaceX submits detailed financial filing ahead of going public in June</div>
+            <div class="card-source"><i class="ti ti-rss" style="font-size:11px" aria-hidden="true"></i> arstechnica.com</div>
+            <div class="card-footer">
+              <span class="card-time">2h ago</span>
+              <div class="card-actions">
+                <i class="ti ti-bookmark" aria-hidden="true"></i>
+                <i class="ti ti-external-link" aria-hidden="true"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-img"><i class="ti ti-photo" aria-hidden="true"></i></div>
+          <div class="card-body">
+            <div class="card-title">NASA's Psyche spacecraft returns unfamiliar views of a familiar world</div>
+            <div class="card-source"><i class="ti ti-rss" style="font-size:11px" aria-hidden="true"></i> arstechnica.com</div>
+            <div class="card-footer">
+              <span class="card-time">4h ago</span>
+              <div class="card-actions">
+                <i class="ti ti-bookmark" aria-hidden="true"></i>
+                <i class="ti ti-external-link" aria-hidden="true"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-img"><i class="ti ti-photo" aria-hidden="true"></i></div>
+          <div class="card-body">
+            <div class="card-title">Trump admin didn't want Ebola-exposed Americans, sent them to Berlin, Prague</div>
+            <div class="card-source"><i class="ti ti-rss" style="font-size:11px" aria-hidden="true"></i> arstechnica.com</div>
+            <div class="card-footer">
+              <span class="card-time">5h ago</span>
+              <div class="card-actions">
+                <i class="ti ti-bookmark" aria-hidden="true"></i>
+                <i class="ti ti-external-link" aria-hidden="true"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-img"><i class="ti ti-photo" aria-hidden="true"></i></div>
+          <div class="card-body">
+            <div class="card-title">Masters of the Universe final trailer brings the '80s nostalgia</div>
+            <div class="card-source"><i class="ti ti-rss" style="font-size:11px" aria-hidden="true"></i> arstechnica.com</div>
+            <div class="card-footer">
+              <span class="card-time">6h ago</span>
+              <div class="card-actions">
+                <i class="ti ti-bookmark" aria-hidden="true"></i>
+                <i class="ti ti-external-link" aria-hidden="true"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

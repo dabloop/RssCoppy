@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background-color: #141414; 
+  --navbar-color: #1a1a2e; 
+  /* --sidebar-color: #141414;  */
+}
+
+body {
+  background-color: var(--background-color);
+  color: #ffffff;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.nav-icon{
+  width: 90%;
+  height: 90%;
+}
+
+
+.nav-item:hover{
+  background-color: "#fff";
+}
+
+
+
+.sidebar-header {
+  padding: 14px 16px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 0.5px solid #1e1e1e;
+  flex-shrink: 0;
+}
+
+.sidebar-header h2 {
+  font-size: 25px;
+  font-weight: 500;
+  color: #ddd;
+}
+
+.feed-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+.feed-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 500;
+  color: #ffe8e8;
+  flex-shrink: 0;
+}
+
+
+.feed-name {
+  font-size: 15px;
+  color: #888;
+  flex: 1;
+}
+
+.feed-item.active .feed-name {
+  color: #ccc;
+}
+
+
+.feed-count {
+  font-size: 15px;
+  color: #555;
+}
+
+.feed-item.active .feed-count {
+  color: #7a8aff;
+}
+
+.feed-item.active {
+  background: #1a1e2e;
+}
+
+
+.icon-btn {
+  padding: 4px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.icon-btn:hover {
+  background: #2a1515;
+}
+
+.icon-btn-add:hover {
+  background: #2b3353;
+}
